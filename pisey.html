@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pisey ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #500000, #cc0000, #ff1a1a);
+    overflow: hidden;
+}
+
+.card {
+    width: 90%;
+    max-width: 430px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.95);
+    border-radius: 25px;
+    box-shadow: 0 0 35px rgba(255,0,0,0.5);
+    position: relative;
+    z-index: 2;
+}
+
+.heart {
+    font-size: 75px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+h1, h2 {
+    color: #d00000;
+}
+
+p {
+    color: #555;
+    line-height: 1.8;
+}
+
+button {
+    background: #d00000;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #800000;
+}
+
+#message {
+    display: none;
+    animation: show 1s ease;
+}
+
+@keyframes show {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: float 6s linear forwards;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">❤️</div>
+
+    <h1> PISEY BABY!</h1>
+
+    <p>
+        I have something special<br>
+        I want to tell you...
+    </p>
+
+    <button id="openBtn">
+        Open My Heart ❤️
+    </button>
+
+    <div id="message">
+
+        <h2>បងផ្ញើបេះដូងទៅកាន់អូន 💌</h2>
+
+        <p>
+            Sometimes, words are not enough
+            to express what I feel.
+        </p>
+
+        <p>
+            You are someone special to me.
+            Your smile makes my day brighter.
+        </p>
+
+        <h1>I LOVE YOU BABY ❤️</h1>
+
+        <p>
+            យើងធ្វើជាសង្សារនឹងគ្នាបានអត់អូនសម្លាញ់?
+        </p>
+
+        <p>
+            បងសន្យានឹងមើលថែអូន មិនឲ្យអូនពិបាកចិត្តទេ
+        </p>
+
+        <h2>From: Kosal ❤️</h2>
+
+    </div>
+
+</div>
+
+<script>
+
+const btn = document.getElementById("openBtn");
+
+btn.addEventListener("click", function() {
+
+    document.getElementById("message").style.display = "block";
+
+    btn.style.display = "none";
+
+});
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
